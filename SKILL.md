@@ -1,6 +1,6 @@
 ---
 name: isnad-translit
-description: Transliterates Arabic names, book titles and terms into Latin script in the ISNAD citation style (Turkish dotted transcription as in TDV DİA bibliographies, or English EI3 style). Use when a user writes an Islamic studies thesis, footnote or bibliography and needs Arabic titles such as تلخيص الأدلة written as Telḫîṣü’l-edille, or asks for ISNAD transkripsiyon.
+description: Transliterates Arabic names, book titles and terms into Latin script in the ISNAD citation style (Turkish dotted transcription as in TDV DİA bibliographies, English EI3 style, or plain DİA spelling for author names). Use when a user writes an Islamic studies thesis, footnote or bibliography and needs Arabic titles such as تلخيص الأدلة written as Telḫîṣü’l-edille, or asks for ISNAD transkripsiyon.
 ---
 
 # ISNAD Transliteration
@@ -16,11 +16,13 @@ Install: `pip install isnad-translit` (or `pip install -e .` from this folder).
 1. **Get the text.** Ask which output the user needs:
    - `isnad-tr`: Turkish text (Telḫîṣü’l-edille li-ḳavâʿidi’t-tevḥîd)
    - `isnad-en`: English text (Talkhīṣ al-adilla li-qawāʿid al-tawḥīd)
+   - `dia`: plain DİA spelling, for author names in ISNAD Turkish text and DİA-style headings (Abdullah b. Ahmed b. Hanbel). Use `--headword` for names and headings.
 2. **Vocalize.** The tool needs harakat. If the Arabic has none, add them yourself:
    - Add all short vowels, shadda and sukun.
    - Add a case vowel (iʿrāb) only where the Turkish style shows it: on a construct noun (muḍāf) before its genitive, and on a word before an article that joins it (الْجَامِعُ الصَّحِيح → el-Câmiʿu’ṣ-ṣaḥîḥ). Do not add a case vowel to the last word or before a particle (فِي، مِن، عَلَى، إِلَى).
    - Mark proper nouns and titles inside a title with `*`: `شَرْحُ *الْمَقَاصِدِ`.
    - Split a prefix that is not written with the article with `+`: `لِ+قَوَاعِدِ`, `وَ+مِصْبَاحُ`. With the article (وال، لل، بال) no marker is needed.
+   - Names: write `بْن` without a case vowel for "b."; write `ابْنِ` with its case vowel when it is part of a name such as İbnü'l-Arabî. Write `عَبْد اللَّه` for Abdullah and `عَبْدِ اللَّه` after Ebû (Ebû Abdillâh).
    - Show the user your vocalized text. If a reading is uncertain (two possible vowels), say so and ask.
 3. **Run.**
    ```bash

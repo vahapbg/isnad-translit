@@ -33,3 +33,11 @@ def test_dia_titles_tr(ar, tr):
 def test_unvocalized_input_is_refused():
     with pytest.raises(ValueError):
         transliterate("تلخيص الأدلة لقواعد التوحيد")
+
+
+from cases_dia_scheme import DIA_BLIND, DIA_TUNING, NAMES_BLIND, NAMES_TUNING
+
+
+@pytest.mark.parametrize("ar,dia", DIA_TUNING + DIA_BLIND + NAMES_TUNING + NAMES_BLIND)
+def test_dia_scheme(ar, dia):
+    assert transliterate(ar, "dia", headword=True) == dia

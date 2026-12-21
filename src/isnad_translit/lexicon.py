@@ -46,8 +46,38 @@ LEXICON_TR: dict[str, str] = {
     "مُنْتَهَى": "müntehe",
     "نَضِيد": "nażîd",
     "صَادِق": "ṣâdıḳ",
+    # source: TDV DİA headwords "el-Ahkâmü's-Sultâniyye", "Islâhu'l-Mantık"
+    "سُلْطَان": "sulṭân",
+    "سُلْطَانِيَّة": "sulṭâniyye",
+    "مَنْطِق": "manṭıḳ",
+    # source: TDV DİA headword "Arafâtü'l-Ârifîn"
+    "عَرَفَات": "ʿarafât",
+    # source: TDV DİA headword "Semnûn b. Hamza"
+    "حَمْزَة": "ḥamza",
+    # names: silent waw of ʿAmr
+    "عَمْرو": "ʿamr",
     "فَاسِق": "fâsıḳ",
 }
+# DİA plain spelling that is not the plain form of the isnad-tr spelling (e.g. ض as d).
+# Source: TDV DİA headwords.
+LEXICON_DIA: dict[str, str] = {
+    "قُضَاة": "kudât",          # "Ahbârü'l-Kudât"
+    # Common personal names in their Turkish DİA form (DİA headwords, e.g. "Abdullah b. Ali
+    # b. Abdullah", "Abdurrahman b. Ebû Bekir", "Yûsuf b. Ömer", "Mâlik b. Osman").
+    "مُحَمَّد": "muhammed",
+    "أَحْمَد": "ahmed",
+    "عَلِيّ": "ali",
+    "حَسَن": "hasan",
+    "عُثْمَان": "osman",
+    "عُمَر": "ömer",
+    "بَكْر": "bekir",
+    "إِبْرَاهِيم": "ibrâhim",
+    "إِسْمَاعِيل": "ismâil",
+    "عَمْرو": "amr",
+    "رَحْمَٰن": "rahman",
+    "رَحْمَان": "rahman",
+}
+
 # Words in the list whose case vowel also follows usage: stem -> case vowel
 CASE_TR: dict[str, str] = {}
 
@@ -88,5 +118,6 @@ def lexicon_key(word) -> str:
 
 
 LEXICON_TR = {_canon(k): v for k, v in LEXICON_TR.items()}
+LEXICON_DIA = {_canon(k): v for k, v in LEXICON_DIA.items()}
 CASE_TR = {_canon(k): v for k, v in CASE_TR.items()}
 PARTICLE_TR = {_canon(k): v for k, v in PARTICLE_TR.items()}

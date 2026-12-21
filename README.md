@@ -10,6 +10,7 @@ isnad-en → Talkhīṣ al-adilla li-qawāʿid al-tawḥīd
 
 - **isnad-tr**: Turkish text. Dotted transcription as in TDV İslâm Ansiklopedisi (DİA) bibliographies: article assimilation, izafet vowels (Şerḥu’l-, Lisânü’l-), â/ā, ı/i, u/ü rules.
 - **isnad-en**: English text, following Brill's Encyclopaedia of Islam (EI3).
+- **dia**: TDV İslâm Ansiklopedisi plain spelling, without dots (el-Burhân fî Ulûmi’l-Kur’ân, Abdullah b. Ahmed b. Hanbel). ISNAD uses this spelling for author names in Turkish text.
 
 ## Install
 
@@ -22,6 +23,7 @@ pip install isnad-translit
 ```bash
 isnad-translit "شَرْحُ *الْمَقَاصِدِ"                    # Şerḥu’l-Maḳāṣıd
 isnad-translit --scheme isnad-en "شَرْحُ *الْمَقَاصِدِ"  # Sharḥ al-Maqāṣid
+isnad-translit --scheme dia --headword "عَبْد اللَّه بْن أَحْمَد بْن حَنْبَل"   # Abdullah b. Ahmed b. Hanbel
 isnad-translit < titles.txt                              # one title per line
 ```
 
@@ -38,6 +40,7 @@ The input must be **vocalized** (with harakat). Arabic without vowels cannot be 
 - `*word` capitalizes a word (proper noun, a title inside a title).
 - `وَ+word`, `لِ+word` splits a prefix. With the article (وال، لل، بال) no marker is needed.
 - `: ; , . ( )` end a phrase and are copied.
+- Names: `بْن` without a case vowel gives "b." (Mâlik b. Enes); `ابْنِ` with a case vowel stays a word (İbni’l-Arabî). `عَبْد` + article joins (Abdülmelik, Abdurrahman); `عَبْد اللَّه` gives Abdullah, `عَبْدِ اللَّه` gives Abdillâh. `--headword` capitalizes every main word.
 
 The included Claude skill (`SKILL.md`) adds the vowels for unvocalized text and reviews the result.
 
@@ -57,6 +60,15 @@ Each set was first run with the rules as they were at that time ("blind"). Then 
 
 \* DİA writes one word two ways (Aḫbâru / Aḫbârü); the tool follows the general rule.
 
+DİA plain spelling (`dia`, with `--headword`), expected forms from DİA article titles in a Zotero library:
+
+| Test set | Blind result | Now |
+|---|---|---|
+| DİA titles (tuning) | (rules written from these) | 35/35 |
+| DİA titles (blind) | 32/33 | 33/33 |
+| DİA personal names (tuning) | (rules written from these) | 14/14 |
+| DİA personal names (blind) | 16/17 | 17/17 |
+
 Expect about 1 error in 5–7 titles on new material, mostly e/a or u/ü. Review the output before you use it in a thesis.
 
 ## Contributing
@@ -70,7 +82,6 @@ pytest tests
 
 ## Planned
 
-- `dia` scheme: plain DİA headword spelling without dots (Fahreddin er-Râzî).
 - Persian and Ottoman Turkish rules.
 
 ## License

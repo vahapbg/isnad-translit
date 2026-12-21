@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "isnad-translit"
-version = "0.2.0"
+version = "0.3.0"
 description = "Arabic to Latin transliteration in the ISNAD citation style (Turkish and English), as used in Turkish Islamic studies."
 readme = "README.md"
 license = {text = "MIT"}
