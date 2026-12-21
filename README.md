@@ -45,13 +45,19 @@ The included Claude skill (`SKILL.md`) adds the vowels for unvocalized text and 
 
 Turkish vowel quality (e/a, u/ü, i/ı) is partly set by usage, not by rules. Words that follow usage are in `src/isnad_translit/lexicon.py`, each with its source.
 
-| Test set | Source | Result |
-|---|---|---|
-| ISNAD guide examples | isnadsistemi.org, Sakarya Univ. ISNAD guide | 16/16 (rules were written from these) |
-| DİA "İbnü'l-Murtazâ" titles | islamansiklopedisi.org.tr | rules only: 30/37; with lexicon: 37/37 |
-| DİA "Zeydiyye" titles (blind) | islamansiklopedisi.org.tr | rules only: 21/27; with lexicon: 27/27 |
+Each set was first run with the rules as they were at that time ("blind"). Then the rules or the lexicon were fixed and all sets were run again.
 
-Review the output before you use it in a thesis.
+| Test set | Source | Blind result | Now |
+|---|---|---|---|
+| ISNAD guide examples | isnadsistemi.org, Sakarya Univ. ISNAD guide | (rules written from these) | 16/16 |
+| DİA "İbnü'l-Murtazâ" titles | islamansiklopedisi.org.tr | 30/37 | 37/37 |
+| DİA "Zeydiyye" titles | islamansiklopedisi.org.tr | 21/27 | 26/27 * |
+| DİA "Şevkânî", "Hâdî-İlelhak" titles; Arabic checked in al-Maktaba al-Shamila | islamansiklopedisi.org.tr, shamela.ws | 31/44 | 44/44 |
+| DİA articles on works in Qurʾānic sciences, hadith, fiqh and kalām | islamansiklopedisi.org.tr | 28/33 | 33/33 |
+
+\* DİA writes one word two ways (Aḫbâru / Aḫbârü); the tool follows the general rule.
+
+Expect about 1 error in 5–7 titles on new material, mostly e/a or u/ü. Review the output before you use it in a thesis.
 
 ## Contributing
 

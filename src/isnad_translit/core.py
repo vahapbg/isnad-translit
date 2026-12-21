@@ -81,6 +81,8 @@ def parse_word(token: str) -> Word:
         w.prefix = PREFIX_LETTERS.get(_strip(p))
     bare = _strip(token)
     w.is_particle = bare in PARTICLES and w.prefix is None
+    if bare == "من" and FATHA in token:
+        w.is_particle = False          # مَن (men) is a pronoun, not the particle مِن
     L = _letters(token)
     # prefix + article: وال فال بال كال, li + article: لل
     if w.prefix is None and len(L) >= 3 and L[0][0] in "وفبك" and L[1][0] in "اٱ" and L[2][0] == "ل" \
@@ -114,7 +116,7 @@ def _segments(w: Word, L):
             continue
         if ch in HAMZA_FORMS:
             cons = "ء"
-            if vowel is None and tanwin is None and ch in "أإ":
+            if vowel is None and tanwin is None and ch in "أإ" and SUKUN not in marks:
                 vowel = HAMZA_FORMS[ch]
             if ch == "ا" or ch == "ٱ":
                 cons = "ء"

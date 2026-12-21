@@ -18,6 +18,7 @@ LEXICON_TR: dict[str, str] = {
     "رَوْضَة": "ravża",
     "نَضِيرَة": "nażîre",
     "ضَوْء": "ḍavʾ",
+    "صَفَحَات": "ṣafaḥât",
     # source: TDV DİA, "Zeydiyye" bibliography
     "أَخْبَار": "aḫbâr",
     "فِرَق": "fıraḳ",
@@ -27,10 +28,32 @@ LEXICON_TR: dict[str, str] = {
     "رَبّ": "rabb",
     "بُلُوغ": "bulûġ",
     "مُرَاد": "murâd",
+    # source: ISNAD 2nd Edition guide (isnadsistemi.org), section 8 and examples
+    "سَعَادَة": "saʿâde",
+    "عَرَب": "ʿarab",
+    "عَرَبِيّ": "ʿarabiyy",
+    "عَرَبِيَّة": "ʿarabiyye",
+    "مَقَاصِد": "maḳāṣıd",
+    # source: TDV DİA, "Zeydiyye" and "İbnü'l-Murtazâ" articles
+    "مَقَالَات": "maḳālât",
+    "لَطِيف": "laṭîf",
+    # source: TDV DİA, "el-Burhân fî ʿulûmi'l-Ḳurʾân"
+    "بُرْهَان": "burhân",
+    # source: TDV DİA, "Şevkânî" and "Hâdî-İlelhak" articles
+    "وَطَر": "vaṭar",
+    "رَبَّانِيّ": "rabbânî",
+    "مُنْتَقَى": "münteḳā",
+    "مُنْتَهَى": "müntehe",
+    "نَضِيد": "nażîd",
+    "صَادِق": "ṣâdıḳ",
+    "فَاسِق": "fâsıḳ",
 }
 # Words in the list whose case vowel also follows usage: stem -> case vowel
-CASE_TR: dict[str, str] = {
-    "أَخْبَار": "u",
+CASE_TR: dict[str, str] = {}
+
+# Particles: (form in pause, form before a joined article). Source: TDV DİA, "Şevkânî".
+PARTICLE_TR: dict[str, tuple[str, str]] = {
+    "عَلَى": ("ʿalâ", "ʿale"),
 }
 
 
@@ -66,3 +89,4 @@ def lexicon_key(word) -> str:
 
 LEXICON_TR = {_canon(k): v for k, v in LEXICON_TR.items()}
 CASE_TR = {_canon(k): v for k, v in CASE_TR.items()}
+PARTICLE_TR = {_canon(k): v for k, v in PARTICLE_TR.items()}

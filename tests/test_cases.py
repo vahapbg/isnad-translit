@@ -2,6 +2,8 @@ import pytest
 
 from cases import CASES
 from cases_blind import CASES_BLIND
+from cases_blind2 import CASES_BLIND2
+from cases_blind3 import CASES_BLIND3
 from cases_dia import CASES_DIA
 from isnad_translit import transliterate
 
@@ -16,8 +18,15 @@ def test_isnad_guide_en(ar, tr, en):
     assert transliterate(ar, "isnad-en") == en
 
 
-@pytest.mark.parametrize("ar,tr", CASES_DIA + CASES_BLIND)
+# DİA writes the same word two ways: "Aḫbâru Faḫ" (Zeydiyye) and "el-Aḫbârü’ṭ-ṭıvâl" (Hâdî-İlelhak).
+# The tool follows the general rule (ü); the other spelling is kept as a known difference.
+KNOWN_DIFFERENCES = {"Aḫbâru Faḫ"}
+
+
+@pytest.mark.parametrize("ar,tr", CASES_DIA + CASES_BLIND + CASES_BLIND2 + CASES_BLIND3)
 def test_dia_titles_tr(ar, tr):
+    if tr in KNOWN_DIFFERENCES:
+        pytest.xfail("source spells this word two ways")
     assert transliterate(ar, "isnad-tr") == tr
 
 

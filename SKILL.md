@@ -46,6 +46,6 @@ Install: `pip install isnad-translit` (or `pip install -e .` from this folder).
 ## Limits
 
 - The tool does not vocalize. Vocalization is your job and the user's.
-- Turkish vowel quality is partly usage. Test results: 27/27 titles from a DİA article that was used for the rules, 21/27 on a blind DİA set before its words were added to the lexicon. Always review the output.
+- Turkish vowel quality is partly usage. On new DİA titles the rules alone were right in 70–85% of titles (see README). Always review the output.
 - The English scheme is tested on the four English examples in the ISNAD guide only. Article joins (wa-l-, li-l-, fī l-) follow EI3 usage.
 - Persian and Ottoman Turkish rules (izafet -i, Persian vowels) are not covered.

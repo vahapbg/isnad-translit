@@ -6,7 +6,7 @@ isnad-en : ISNAD, English text (follows Brill EI3)
 from __future__ import annotations
 
 from .core import Seg, Word, tokenize
-from .lexicon import CASE_TR, LEXICON_TR, lexicon_key
+from .lexicon import CASE_TR, LEXICON_TR, PARTICLE_TR, lexicon_key
 
 APOS = "\u2019"
 
@@ -19,8 +19,9 @@ EN_CONS = dict(TR_CONS, **{"ث": "th", "ج": "j", "خ": "kh", "ذ": "dh", "ش": 
 
 # Turkish vowel quality rules (derived from ISNAD / TDV DİA examples)
 HEAVY = set("صطظقغخعح")        # fatha -> a, damma -> u next to these
-KASRA_HEAVY = set("صطظقغخ")     # kasra -> ı after these
+KASRA_HEAVY = set("صطظقغ")      # kasra -> ı after these
 LONG_HEAVY = set("قغ")          # long vowels take a macron (ā ī ū) after these
+FATHA_NEXT = set("صطظقغخ")      # fatha -> a before these
 CASE_U = set("حعخغق")           # case damma -> u (not ü) after these
 
 TR_PREFIX = {"wa": "ve", "li": "li", "bi": "bi", "fa": "fe", "ka": "ke"}
@@ -51,6 +52,11 @@ def _keep_final(words: list[Word], k: int) -> bool:
     return not w.article and not nxt.is_particle and nxt.prefix is None
 
 
+def _prev_back(out: list[str], k: int) -> bool:
+    prev = next((out[j] for j in range(k - 1, -1, -1) if out[j]), "")
+    return prev in ("a", "â", "ā", "ı", "u", "û", "ū")
+
+
 def _tr_vowels(segs: list[Seg], keep_final: bool) -> list[str]:
     n = len(segs)
     out: list[str] = [""] * n
@@ -70,7 +76,12 @@ def _tr_vowels(segs: list[Seg], keep_final: bool) -> list[str]:
             out[k] = "ū" if on in LONG_HEAVY else "û"
         elif v == "a":
             prev = next((out[j] for j in range(k - 1, -1, -1) if out[j]), "")
-            heavy = on in HEAVY or nxt in HEAVY or (on == "ر" and prev in ("a", "ā"))
+            # the next consonant closes the syllable (no vowel, or only a case vowel)
+            nxt_closes = k + 1 < n and (segs[k + 1].vowel is None or (k + 1 == n - 1 and segs[k + 1].case))
+            # before a heavy consonant: a if it closes the syllable, or after a back vowel (harmony)
+            back_before = prev in ("a", "ā", "u", "ū", "ı")
+            heavy = on in HEAVY or ((nxt in FATHA_NEXT or nxt in "عح") and nxt_closes) or \
+                (nxt in FATHA_NEXT and back_before)
             out[k] = "a" if heavy else "e"
         elif v == "i":
             if s.case and k == n - 1:
@@ -99,6 +110,9 @@ def _render_body(w: Word, keep_final: bool, scheme: str, pausal_shorten: bool = 
     if tr:
         vowels = _tr_vowels(segs, keep_final)
         key = lexicon_key(w)
+        if w.is_particle and key in PARTICLE_TR:
+            pause, joined = PARTICLE_TR[key]
+            return joined if pausal_shorten else pause
         stem = LEXICON_TR.get(key)
         if stem is not None:
             # fixed Turkish form from the lexicon; add the case vowel by rule
