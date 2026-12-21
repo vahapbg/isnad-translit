@@ -1,0 +1,37 @@
+name: Yanlış çıkan kelime / Wrong transliteration
+description: Araç bir kelimeyi yanlış yazdıysa bildirin. Report a word the tool got wrong.
+labels: ["lexicon"]
+body:
+  - type: input
+    id: arabic
+    attributes:
+      label: Harekeli Arapça / Vocalized Arabic
+      placeholder: "تَلْخِيصُ الْأَدِلَّةِ"
+    validations:
+      required: true
+  - type: dropdown
+    id: scheme
+    attributes:
+      label: Sistem / Scheme
+      options: [isnad-tr, isnad-en, dia]
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: Aracın çıktısı / Tool output
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Doğru yazım / Correct spelling
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Kaynak / Source
+      description: DİA maddesi, İSNAD kılavuzu vb. bağlantı. A DİA article or the ISNAD guide, with a link.
+    validations:
+      required: true

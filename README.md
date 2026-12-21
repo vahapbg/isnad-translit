@@ -12,6 +12,10 @@ isnad-en → Talkhīṣ al-adilla li-qawāʿid al-tawḥīd
 - **isnad-en**: English text, following Brill's Encyclopaedia of Islam (EI3).
 - **dia**: TDV İslâm Ansiklopedisi plain spelling, without dots (el-Burhân fî Ulûmi’l-Kur’ân, Abdullah b. Ahmed b. Hanbel). ISNAD uses this spelling for author names in Turkish text.
 
+## Try it online
+
+**https://vahapbg.github.io/isnad-translit/** runs the package in your browser (Pyodide). No install, nothing is sent to a server.
+
 ## Install
 
 ```bash
