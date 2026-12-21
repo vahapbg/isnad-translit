@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Arabic to Latin transliteration in the ISNAD citation style (Turkish and English), as used in Turkish Islamic studies."
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["arabic", "transliteration", "transcription", "isnad", "islamic studies", "ilahiyat", "dia"]
 classifiers = [
   "Programming Language :: Python :: 3",
