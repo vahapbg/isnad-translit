@@ -1,0 +1,72 @@
+# isnad-translit
+
+Arabic to Latin transliteration in the [ISNAD citation style](https://www.isnadsistemi.org), the citation style of Turkish Islamic studies (ilahiyat).
+
+```text
+تَلْخِيصُ الْأَدِلَّةِ لِ+قَوَاعِدِ التَّوْحِيدِ
+isnad-tr → Telḫîṣü’l-edille li-ḳavâʿidi’t-tevḥîd
+isnad-en → Talkhīṣ al-adilla li-qawāʿid al-tawḥīd
+```
+
+- **isnad-tr**: Turkish text. Dotted transcription as in TDV İslâm Ansiklopedisi (DİA) bibliographies: article assimilation, izafet vowels (Şerḥu’l-, Lisânü’l-), â/ā, ı/i, u/ü rules.
+- **isnad-en**: English text, following Brill's Encyclopaedia of Islam (EI3).
+
+## Install
+
+```bash
+pip install isnad-translit
+```
+
+## Use
+
+```bash
+isnad-translit "شَرْحُ *الْمَقَاصِدِ"                    # Şerḥu’l-Maḳāṣıd
+isnad-translit --scheme isnad-en "شَرْحُ *الْمَقَاصِدِ"  # Sharḥ al-Maqāṣid
+isnad-translit < titles.txt                              # one title per line
+```
+
+```python
+from isnad_translit import transliterate
+transliterate("الْبَحْرُ الزَّخَّار")            # 'el-Baḥrü’z-zeḫḫâr'
+```
+
+## Input
+
+The input must be **vocalized** (with harakat). Arabic without vowels cannot be transliterated by rules alone.
+
+- Write a case vowel only where the Turkish style shows it: on a construct noun before its genitive (`لِسَانُ الْعَرَب` → Lisânü’l-ʿArab), and before an article that joins the word. Leave the last word and words before a particle (فِي، مِن، عَلَى) without a case vowel.
+- `*word` capitalizes a word (proper noun, a title inside a title).
+- `وَ+word`, `لِ+word` splits a prefix. With the article (وال، لل، بال) no marker is needed.
+- `: ; , . ( )` end a phrase and are copied.
+
+The included Claude skill (`SKILL.md`) adds the vowels for unvocalized text and reviews the result.
+
+## Accuracy
+
+Turkish vowel quality (e/a, u/ü, i/ı) is partly set by usage, not by rules. Words that follow usage are in `src/isnad_translit/lexicon.py`, each with its source.
+
+| Test set | Source | Result |
+|---|---|---|
+| ISNAD guide examples | isnadsistemi.org, Sakarya Univ. ISNAD guide | 16/16 (rules were written from these) |
+| DİA "İbnü'l-Murtazâ" titles | islamansiklopedisi.org.tr | rules only: 30/37; with lexicon: 37/37 |
+| DİA "Zeydiyye" titles (blind) | islamansiklopedisi.org.tr | rules only: 21/27; with lexicon: 27/27 |
+
+Review the output before you use it in a thesis.
+
+## Contributing
+
+New lexicon words and test cases are welcome. Each entry needs a source (a DİA article or the ISNAD guide).
+
+```bash
+pip install -e . pytest
+pytest tests
+```
+
+## Planned
+
+- `dia` scheme: plain DİA headword spelling without dots (Fahreddin er-Râzî).
+- Persian and Ottoman Turkish rules.
+
+## License
+
+MIT. Transliteration rules follow the ISNAD Citation Style (2nd Edition) and TDV İslâm Ansiklopedisi usage; this project is not affiliated with either.

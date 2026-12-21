@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isnad-translit"
+version = "0.1.0"
+description = "Arabic to Latin transliteration in the ISNAD citation style (Turkish and English), as used in Turkish Islamic studies."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = ["arabic", "transliteration", "transcription", "isnad", "islamic studies", "ilahiyat", "dia"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Arabic",
+  "Natural Language :: Turkish",
+  "Topic :: Text Processing :: Linguistic",
+]
+
+[project.scripts]
+isnad-translit = "isnad_translit.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
